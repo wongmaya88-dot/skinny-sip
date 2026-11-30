@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="theme-color" content="#f3f1f4" />
+  <title>Skinny Sip</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600&family=Syne:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css?v=cup-xsec" />
+</head>
+<body>
+  <div class="atmosphere" aria-hidden="true">
+    <span class="orb orb-a"></span>
+    <span class="orb orb-b"></span>
+    <span class="orb orb-c"></span>
+    <span class="grid"></span>
+  </div>
+
+  <main>
+    <header class="hero">
+      <div class="brand-row">
+        <svg class="mark" viewBox="0 0 32 32" aria-hidden="true">
+          <path d="M8 12.5h12.5a5 5 0 0 1 0 10H9.5A4.5 4.5 0 0 1 5 18v-1.5A4 4 0 0 1 8 12.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path d="M20.5 15h1.2a2.3 2.3 0 0 1 0 4.6H20.5" fill="none" stroke="currentColor" stroke-width="1.4"/>
+          <path class="steam" d="M11 9.2c.7-.8.7-1.5 0-2.3M16 9.2c.7-.8.7-1.5 0-2.3" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+        </svg>
+        <p class="brand">Skinny Sip</p>
+      </div>
+      <h1>Skinny Sip</h1>
+      <p class="lede">Same Starbucks drink, three ways. See the calories, then tweak milk, syrup, and toppings before you order.</p>
+    </header>
+
+    <section class="chooser" aria-label="Drink">
+      <div class="temp" id="temp" role="group" aria-label="Temperature">
+        <span class="temp-thumb" aria-hidden="true"></span>
+        <button type="button" data-temp="hot" aria-pressed="false">Hot</button>
+        <button type="button" data-temp="iced" aria-pressed="true">Iced</button>
+      </div>
+
+      <div class="field drink-field">
+        <span id="drink-label">Your drink</span>
+        <div class="drink-picker" id="drink-picker">
+          <button type="button" class="drink-shell" id="drink-trigger" aria-haspopup="listbox" aria-expanded="false" aria-labelledby="drink-label drink-value">
+            <svg class="drink-icon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 8.5h9.5a3.8 3.8 0 0 1 0 7.6H7.2A3.2 3.2 0 0 1 4 12.9v-1.2A3.2 3.2 0 0 1 6 8.5Z" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M15.5 10.2h.9a1.8 1.8 0 0 1 0 3.6h-.9" fill="none" stroke="currentColor" stroke-width="1.4"/>
+              <path d="M9 6.2c.5-.6.5-1.1 0-1.7M12 6.2c.5-.6.5-1.1 0-1.7" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round"/>
+            </svg>
+            <span class="drink-value" id="drink-value">Vanilla Latte</span>
+            <svg class="drink-chevron" viewBox="0 0 14 10" aria-hidden="true">
+              <path d="M2 2.5 7 7.5 12 2.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <div class="drink-menu" id="drink-menu" role="listbox" aria-labelledby="drink-label" hidden></div>
+        </div>
+      </div>
+
+      <div class="sizes" id="sizes" role="group" aria-label="Size">
+        <button type="button" class="size" data-size="short">Short<span>8 oz</span></button>
+        <button type="button" class="size" data-size="tall">Tall<span>12 oz</span></button>
+        <button type="button" class="size" data-size="grande">Grande<span>16 oz</span></button>
+        <button type="button" class="size" data-size="venti">Venti<span id="venti-oz">24 oz</span></button>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot-banner" aria-label="Advertisement preview">
+      <span class="ad-tag">Ad · preview</span>
+      <div class="ad-mock">
+        <div class="ad-mock-art" aria-hidden="true"></div>
+        <div class="ad-mock-copy">
+          <p class="ad-mock-brand">Lululemon</p>
+          <p class="ad-mock-title">Align tank — soft support for every sip run</p>
+          <p class="ad-mock-cta">Shop now</p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="builds" aria-label="Builds">
+      <p class="section-label">Pick a build</p>
+      <div class="presets" id="presets">
+        <button type="button" class="preset" data-preset="cheat">
+          <span class="preset-kicker">Regular</span>
+          <span class="preset-name">Cheat day</span>
+          <span class="preset-cal"><span class="num" data-num>0</span> <span class="unit">cal</span></span>
+          <span class="preset-meta" data-meta></span>
+          <span class="preset-blurb">The menu build. Nothing swapped.</span>
+        </button>
+        <button type="button" class="preset" data-preset="maya" aria-pressed="true">
+          <span class="preset-kicker">Recommended</span>
+          <span class="preset-name">Maya’s pick</span>
+          <span class="preset-cal"><span class="num" data-num>0</span> <span class="unit">cal</span></span>
+          <span class="preset-meta" data-meta></span>
+          <span class="preset-blurb">2% milk, blonde, half sweet / SF when close. Light cold foam only if the drink already has foam.</span>
+        </button>
+        <button type="button" class="preset" data-preset="lightest">
+          <span class="preset-kicker">Lowest cal</span>
+          <span class="preset-name">Skinniest</span>
+          <span class="preset-cal"><span class="num" data-num>0</span> <span class="unit">cal</span></span>
+          <span class="preset-meta" data-meta></span>
+          <span class="preset-blurb">Almond milk, SF when it exists, else 1 pump real flavor + SF vanilla fill, no caloric toppings.</span>
+        </button>
+      </div>
+    </section>
+
+    <section class="editor" id="editor" aria-label="Selected order" data-active="maya">
+      <div class="editor-bridge" aria-hidden="true"></div>
+      <div class="editor-banner">
+        <p class="section-label">Selected order</p>
+        <p class="editor-selected" id="kicker">Maya’s pick</p>
+      </div>
+      <div class="editor-body">
+        <div class="editor-copy">
+          <div class="cal-wrap">
+            <span class="cal" id="cal">0</span>
+            <span class="cal-side">
+              <span class="cal-unit">cal</span>
+              <span class="est">estimate</span>
+            </span>
+          </div>
+          <p class="delta-line" id="delta"></p>
+          <p class="insight" id="insight"></p>
+          <p class="macros" id="macros"></p>
+          <div class="ticket">
+            <p class="ticket-label">Say this</p>
+            <p class="script" id="script"></p>
+            <button type="button" class="copy" id="copy">Copy order</button>
+          </div>
+          <div class="chips" id="chips"></div>
+          <p class="sr" id="live" aria-live="polite"></p>
+        </div>
+
+        <form class="fields" id="fields" autocomplete="off">
+          <p class="section-label">Tweak it</p>
+          <label class="field">
+            <span>Milk</span>
+            <select id="milk"></select>
+          </label>
+          <div class="syrup-field">
+            <div class="syrup-head">
+              <span>Syrups</span>
+              <button type="button" class="add-syrup" id="add-syrup">Add syrup</button>
+            </div>
+            <div class="syrup-list" id="syrups"></div>
+            <p class="syrup-empty" id="syrup-empty" hidden>No syrups — add one to mix flavors.</p>
+          </div>
+          <div class="topping-field" id="espresso-field" hidden>
+            <span>Espresso</span>
+            <div class="toppings">
+              <button type="button" class="topping" id="blonde" aria-pressed="false">Blonde espresso</button>
+            </div>
+          </div>
+          <div class="topping-field" id="topping-field">
+            <span>Toppings</span>
+            <div class="toppings" id="toppings"></div>
+          </div>
+          <button type="button" class="reset" id="reset" hidden>Reset this build</button>
+        </form>
+      </div>
+    </section>
+
+    <aside class="ad-slot ad-slot-square" aria-label="Advertisement preview">
+      <span class="ad-tag">Ad · preview</span>
+      <div class="ad-mock ad-mock-stack">
+        <div class="ad-mock-art ad-mock-art-tall" aria-hidden="true"></div>
+        <div class="ad-mock-copy">
+          <p class="ad-mock-brand">Liquid Death</p>
+          <p class="ad-mock-title">Mountain Water — 0 cal, still scary good</p>
+          <p class="ad-mock-cta">Learn more</p>
+        </div>
+      </div>
+    </aside>
+
+    <section class="cup-section" id="cup-section" aria-label="Drink cross-section">
+      <p class="section-label">Inside the cup</p>
+      <p class="cup-lede" id="cup-lede">Hover a layer to see where the calories sit.</p>
+      <div class="cup-stage">
+        <div class="cup-visual">
+          <svg class="cup-svg" viewBox="0 0 260 360" role="img" aria-labelledby="cup-title cup-desc">
+            <title id="cup-title">Drink cross-section</title>
+            <desc id="cup-desc">Stacked coffee layers for the selected build.</desc>
+            <defs>
+              <linearGradient id="cup-ceramic" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#e8e0d8" />
+                <stop offset="35%" stop-color="#f7f2ec" />
+                <stop offset="70%" stop-color="#efe6dc" />
+                <stop offset="100%" stop-color="#d9cfc4" />
+              </linearGradient>
+              <linearGradient id="cup-plastic" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#c5d0d4" stop-opacity="0.55" />
+                <stop offset="40%" stop-color="#e8f0f2" stop-opacity="0.25" />
+                <stop offset="100%" stop-color="#aeb8bc" stop-opacity="0.5" />
+              </linearGradient>
+              <linearGradient id="cup-espresso" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#5c3a24" />
+                <stop offset="55%" stop-color="#2a160e" />
+                <stop offset="100%" stop-color="#1a0e08" />
+              </linearGradient>
+              <linearGradient id="cup-latte" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d7b07a" />
+                <stop offset="45%" stop-color="#b88852" />
+                <stop offset="100%" stop-color="#7e4e2c" />
+              </linearGradient>
+              <linearGradient id="cup-latte-iced" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#dfc09a" />
+                <stop offset="50%" stop-color="#b88655" />
+                <stop offset="100%" stop-color="#7a4a28" />
+              </linearGradient>
+              <linearGradient id="cup-syrup" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#d4a574" stop-opacity="0.55" />
+                <stop offset="100%" stop-color="#a66b3a" stop-opacity="0.75" />
+              </linearGradient>
+              <linearGradient id="cup-foam" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#fffaf3" />
+                <stop offset="100%" stop-color="#f0e0cc" />
+              </linearGradient>
+              <linearGradient id="cup-whip" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="55%" stop-color="#fff5ea" />
+                <stop offset="100%" stop-color="#f3e0cf" />
+              </linearGradient>
+              <linearGradient id="cup-ice" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#f2fbff" stop-opacity="0.85" />
+                <stop offset="100%" stop-color="#9ec4d4" stop-opacity="0.55" />
+              </linearGradient>
+              <linearGradient id="cup-base" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#c4785a" />
+                <stop offset="100%" stop-color="#8a3f2a" />
+              </linearGradient>
+              <clipPath id="cup-clip-hot">
+                <path d="M78 98h104l8 152H70z" />
+              </clipPath>
+              <clipPath id="cup-clip-iced">
+                <path d="M72 58h116l10 232c0 8-28 14-68 14s-68-6-68-14z" />
+              </clipPath>
+            </defs>
+            <g id="cup-back"></g>
+            <g id="cup-layers"></g>
+            <g id="cup-front"></g>
+          </svg>
+          <p class="cup-hint">Hover or tap a layer</p>
+        </div>
+        <aside class="cup-panel" aria-live="polite">
+          <p class="cup-panel-kicker" id="cup-kicker">Total estimate</p>
+          <p class="cup-panel-cal"><span id="cup-cal">0</span> <span class="cup-unit">cal</span></p>
+          <p class="cup-panel-name" id="cup-name">All layers</p>
+          <p class="cup-panel-note" id="cup-note"></p>
+          <ul class="cup-legend" id="cup-legend"></ul>
+        </aside>
+      </div>
+    </section>
+
+    <footer class="foot">
+      Calories, protein, and sugar are estimates from typical Starbucks recipes, so you can compare builds. Your store’s cup will vary. Skinny Sip isn’t affiliated with Starbucks. Ad previews are placeholders — not live AdSense.
+    </footer>
+  </main>
+
+  <script src="app.js?v=cup-ground"></script>
+</body>
+</html>
